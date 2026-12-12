@@ -1,7 +1,16 @@
 from fastapi import FastAPI
 from fastapi import Body
+from pydantic import BaseModel
+from typing import Optional
+
 
 app = FastAPI()
+
+class Post(BaseModel):
+    title: str
+    content: str
+    published: bool = True
+    rating: Optional[int] = None
 
 
 @app.get("/")
@@ -12,18 +21,9 @@ def root():
 def get_posts():
     return {"data": "These are my posts"}
 
-# @app.get("/accounts")
-# def get_accounts():
-#     {
-#         "accounts": ["Cash", "Bank", "Recenue"]
-#     }
 
 @app.post("/createposts")
-def create_posts(payload: dict = Body(...)):
-    print(payload)
-    return {"new_post": payload}
+def create_posts(post: Post):
+    print(post)
+    return {"new_post": post}
 
-
-# @app.post("/accounts")
-# def create_account(payload: dict = Body(...)):
-#     return {"account": payload}
