@@ -26,6 +26,11 @@ my_posts = [
     }
 ]
 
+def find_post(id: int):
+    for post in my_posts:
+        if post["id"] == id:
+            return post
+
 
 @app.get("/")
 def root():
@@ -44,3 +49,7 @@ def create_posts(post: Post):
 
     return {"data": post_dict}
 
+@app.get("/posts/{id}")
+def get_post(id: int):
+    post = find_post(id)
+    return {"post_detail": post}
