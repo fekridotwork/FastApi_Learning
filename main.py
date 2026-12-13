@@ -49,6 +49,17 @@ def create_posts(post: Post):
 
     return {"data": post_dict}
 
+@app.get("/posts/latest")
+def get_latest_post():
+    if not my_posts:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No posts found"
+        )
+
+    return {"detail": my_posts[-1]}
+
+
 @app.get("/posts/{id}")
 def get_post(id: int):
     post = find_post(id)
